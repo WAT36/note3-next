@@ -12,11 +12,16 @@ import ProgrammingNoteLink from "../../../ui-parts/programmingNoteLink/Programmi
 type Props = {
   subPageLinks?: SubPageLink[];
   preface?: string;
+  canChangeProgrammingLanguage?: boolean;
 };
 
-const NoteDirPage = ({ subPageLinks, preface }: Props) => {
+const NoteDirPage = ({
+  subPageLinks,
+  preface,
+  canChangeProgrammingLanguage,
+}: Props) => {
   return (
-    <Layout canChangeProgrammingLanguage={true}>
+    <Layout canChangeProgrammingLanguage={canChangeProgrammingLanguage}>
       <Container>
         <Intro title={"Notes."} />
         <Bio admin={ADMINISTRATOR} />

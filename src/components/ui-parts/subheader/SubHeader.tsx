@@ -5,7 +5,8 @@ type Props = { canChangeProgrammingLanguage?: boolean };
 
 const SubHeader = ({ canChangeProgrammingLanguage }: Props) => {
   return (
-    <div>
+    // 狭い画面では言語切り替えをパンくずリストの下に回り込ませる
+    <div className="flex flex-wrap items-center">
       <BreadCrumb />
       {canChangeProgrammingLanguage ? <ProgrammingLanguageSelector /> : <></>}
     </div>

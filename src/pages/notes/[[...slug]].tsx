@@ -18,9 +18,10 @@ import {
 type Props = {
   note: NoteType;
   subPageLinks?: SubPageLink[];
+  canChangeProgrammingLanguage: boolean;
 };
 
-const Note = ({ note, subPageLinks }: Props) => {
+const Note = ({ note, subPageLinks, canChangeProgrammingLanguage }: Props) => {
   const router = useRouter();
   const { query } = router;
 
@@ -47,9 +48,16 @@ const Note = ({ note, subPageLinks }: Props) => {
   return router.isFallback ? (
     <PostTitle>Loading…</PostTitle>
   ) : Boolean(note.isDir) ? (
-    <NoteDirPage subPageLinks={subPageLinks} preface={note.content} />
+    <NoteDirPage
+      subPageLinks={subPageLinks}
+      preface={note.content}
+      canChangeProgrammingLanguage={canChangeProgrammingLanguage}
+    />
   ) : (
-    <NotePage note={note} />
+    <NotePage
+      note={note}
+      canChangeProgrammingLanguage={canChangeProgrammingLanguage}
+    />
   );
 };
 
@@ -164,6 +172,8 @@ export async function getStaticProps({ params }: Params) {
         content,
       },
       subPageLinks: subPageLinks || null,
+      // プログラミング言語切り替えはNotes>プログラミング以下でのみ表示する
+      canChangeProgrammingLanguage: params.slug?.[0] === "programming",
     },
   };
 }

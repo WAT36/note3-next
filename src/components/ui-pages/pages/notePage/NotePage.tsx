@@ -15,9 +15,10 @@ import {
 
 type Props = {
   note: NoteType;
+  canChangeProgrammingLanguage?: boolean;
 };
 
-const NotePage = ({ note }: Props) => {
+const NotePage = ({ note, canChangeProgrammingLanguage }: Props) => {
   const isClient = useClientOnly();
   // highlight.js
   useHighlightJs(isClient);
@@ -26,7 +27,7 @@ const NotePage = ({ note }: Props) => {
   useProgrammingLanguageContent(programmingLanguage.language, note.content);
 
   return (
-    <Layout canChangeProgrammingLanguage={true}>
+    <Layout canChangeProgrammingLanguage={canChangeProgrammingLanguage}>
       <Container>
         <article className="mb-32">
           <Head>
