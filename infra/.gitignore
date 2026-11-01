@@ -1,5 +1,6 @@
 *.js
 !jest.config.js
+!lib/service/lambda-edge/cognito-at-edge/index.js
 *.d.ts
 node_modules
 *.drawio
