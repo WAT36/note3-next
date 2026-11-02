@@ -1,6 +1,7 @@
 {
   "name": "cognito-at-edge",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.6.0",
   "description": "",
   "main": "index.js",
   "scripts": {

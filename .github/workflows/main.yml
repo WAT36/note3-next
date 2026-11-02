@@ -33,7 +33,7 @@ jobs:
           cache: "pnpm"
 
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --filter . # infraの依存は入れない
 
       - name: Send Data to algolia # Algoliaにデータ送信
         run: cd tools/algolia && node sendRecords.js
