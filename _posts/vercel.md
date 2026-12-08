@@ -2,8 +2,8 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: ''
 coverImage: ''
-date: '2026-12-09T00:34:22.000Z'
-updatedAt: '2026-12-09T00:34:22.000Z'
+date: '2026-12-09T01:06:00.000Z'
+updatedAt: '2026-12-09T01:06:00.000Z'
 tag: []
 author:
   name: Tatsuroh Wakasugi
@@ -91,6 +91,8 @@ npx vercel
 
 完了すると、`https://vercel-handson-1-xxxx.vercel.app` のようなPreview用のURLが表示されます。このURLをブラウザで開くと、作成したページが表示されます。
 
+![](/assets/posts/vercel/index.png)
+
 ## 3. 本番環境に反映する
 
 Previewは確認用の環境です。本番のURLで公開するには、次のコマンドを実行します。
@@ -114,6 +116,8 @@ npm run dev
 ```
 
 ブラウザで `http://localhost:3000` を開き、初期画面が表示されれば成功です。`npm run dev` は開発用サーバーなので、確認が終わったら `Ctrl + C` で止めてください。
+
+![](/assets/posts/vercel/nexttop.png)
 
 セットアップ中の質問は、特に理由がなければ既定の選択肢のままで問題ありません。
 
@@ -176,6 +180,8 @@ git push
 
 Vercelのダッシュボードを開くと、新しいデプロイが自動で始まっていることを確認できます。完了後にURLをリロードすると、変更が反映されています。
 
+![](/assets/posts/vercel/redeploy.png)
+
 ## 6. ブランチごとのプレビュー環境を試す
 
 mainブランチ以外にpushすると、Vercelは本番とは別のPreview URLを作成します。
@@ -189,6 +195,8 @@ git push -u origin feature/hello
 ```
 
 pushしたあと、ダッシュボードのDeploymentsの一覧で、このブランチ用のデプロイを確認できます。本番に影響を与えずに、変更を確かめられるのが利点です。
+
+![](/assets/posts/vercel/deployment.png)
 
 # 補足：環境変数を設定する
 
