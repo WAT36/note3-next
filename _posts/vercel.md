@@ -2,8 +2,8 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: ''
 coverImage: ''
-date: '2026-12-09T01:06:00.000Z'
-updatedAt: '2026-12-09T01:06:00.000Z'
+date: '2026-12-09T23:54:13.000Z'
+updatedAt: '2026-12-09T23:54:13.000Z'
 tag: []
 author:
   name: Tatsuroh Wakasugi
@@ -35,7 +35,7 @@ Vercelは、Webアプリケーションをインターネット上に公開す�
 
 次のものを用意してください。
 
-- **Node.js**（バージョン20以上を推奨）：ターミナルで `node -v` と入力し、バージョンが表示されれば準備完了です。
+- **Node.js**（対応するLTSバージョンを推奨）：ターミナルで `node -v` と入力し、Next.jsおよびVercel CLIの動作要件を満たしていることを確認してください。
 - **Git**：`git --version` で確認できます。
 - **GitHubアカウント**：github.com で作成します。
 - **Vercelアカウント**：vercel.com で作成します。GitHubアカウントでサインアップすると、後の連携がスムーズです。
@@ -119,7 +119,7 @@ npm run dev
 
 ![](/assets/posts/vercel/nexttop.png)
 
-セットアップ中の質問は、特に理由がなければ既定の選択肢のままで問題ありません。
+セットアップ時の選択肢については、TypeScriptとApp Routerを使用する構成にします。本記事ではsrc/ディレクトリを使用しない構成を前提とします。
 
 ## 2. ページを編集する
 
