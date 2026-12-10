@@ -2,8 +2,8 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: ''
 coverImage: ''
-date: '2026-12-09T23:54:13.000Z'
-updatedAt: '2026-12-09T23:54:13.000Z'
+date: '2026-12-10T23:02:35.000Z'
+updatedAt: '2026-12-10T23:02:35.000Z'
 tag: []
 author:
   name: Tatsuroh Wakasugi
@@ -35,7 +35,7 @@ Vercelは、Webアプリケーションをインターネット上に公開す�
 
 次のものを用意してください。
 
-- **Node.js**（対応するLTSバージョンを推奨）：ターミナルで `node -v` と入力し、Next.jsおよびVercel CLIの動作要件を満たしていることを確認してください。
+- **Node.js（22または24のLTS版を推奨）** ：ターミナルで node -v と入力し、バージョンを確認してください。
 - **Git**：`git --version` で確認できます。
 - **GitHubアカウント**：github.com で作成します。
 - **Vercelアカウント**：vercel.com で作成します。GitHubアカウントでサインアップすると、後の連携がスムーズです。
@@ -89,7 +89,7 @@ npx vercel
 | In which directory is your code located? | `./` |
 | Want to modify these settings? | `n` |
 
-完了すると、`https://vercel-handson-1-xxxx.vercel.app` のようなPreview用のURLが表示されます。このURLをブラウザで開くと、作成したページが表示されます。
+完了すると、`https://vercel-handson-1-xxxx.vercel.app` のようなPreview用のURLが表示されます。このURLをブラウザで開くと、作成したページが表示されます。なお、Deployment Protectionの設定によっては、Vercelへのログインが必要になる場合があります。
 
 ![](/assets/posts/vercel/index.png)
 
@@ -106,6 +106,8 @@ npx vercel --prod
 # ハンズオン2：Next.jsアプリをGitHubと連携して自動デプロイする
 
 次に、GitHubにコードを置き、pushするたびに自動で公開される仕組みを作ります。
+
+先ほど作成したHTML用のプロジェクトとは別に、Next.jsのプロジェクトを作成します。ハンズオン1から続けて操作している場合は、親ディレクトリへ移動してください。
 
 ## 1. Next.jsのプロジェクトを作成する
 
@@ -178,7 +180,7 @@ git commit -m "Update text"
 git push
 ```
 
-Vercelのダッシュボードを開くと、新しいデプロイが自動で始まっていることを確認できます。完了後にURLをリロードすると、変更が反映されています。
+Vercelのダッシュボードを開くと、新しいデプロイが自動で始まっていることを確認できます。デプロイ完了後、プロジェクトの本番用URLをリロードすると、変更が反映されています。
 
 ![](/assets/posts/vercel/redeploy.png)
 
@@ -202,6 +204,12 @@ pushしたあと、ダッシュボードのDeploymentsの一覧で、このブ�
 
 APIキーなどの秘密情報は、コードに直接書かず、環境変数として設定します。
 
+ここでは本番環境で環境変数を利用するため、作業ブランチをmainに戻します。
+
+```bash
+git checkout main
+```
+
 まず、ローカルで試すために `.env.local` を作成します。このファイルは `create-next-app` が作る `.gitignore` によってGitの管理対象から外れます。
 
 ```bash
@@ -222,9 +230,23 @@ export default function Home() {
 }
 ```
 
-Vercelで本番にも値を設定するには、プロジェクトの「Settings」から「Environment Variables」を開き、キーと値を登録します。登録後は、変更を反映させるために再デプロイが必要です。
+そしたらそれをプッシュしましょう。
 
-注意点があります。`NEXT_PUBLIC_` で始まる変数はブラウザに公開されます。パスワードやAPIキーには付けないでください。
+```bash
+git add app/page.tsx
+git commit -m "Use environment variable"
+git push
+```
+
+Vercelのプロジェクトの「Settings」から「Environment Variables」を開き、以下の内容を登録します。
+
+|設定項目|設定値|
+|:---|:---|
+|Key|SITE_NAME|
+|Value|My Vercel Site|
+|Environment|Production|
+
+注意点があります。`NEXT_PUBLIC_` で始まる環境変数は、ブラウザ側のJavaScriptから参照できるようになります。そのため、パスワードや秘密のAPIキーには付けないでください。また、`NEXT_PUBLIC_` を付けていない場合でも、HTMLやAPIレスポンスなどに値を出力すると外部に公開されるため注意が必要です。
 
 # 補足：独自ドメインを設定する
 
