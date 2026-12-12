@@ -2,9 +2,9 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: 'Webホスティングサービス「Vercel」の基本的な使い方を紹介します。CLIでの静的HTMLの公開から、Next.jsとGitHubを連携した自動デプロイまでを実践します。'
 coverImage: '/assets/posts/vercel/logo.png'
-date: '2026-12-11T17:21:08.000Z'
-updatedAt: '2026-12-11T17:21:08.000Z'
-tag: []
+date: '2026-12-12T12:31:43.000Z'
+updatedAt: '2026-12-12T12:31:43.000Z'
+tag: ["フロントエンド", "CI/CD"]
 author:
   name: Tatsuroh Wakasugi
   picture: '/assets/blog/authors/WAT.jpg'
