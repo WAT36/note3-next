@@ -2,8 +2,8 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: 'Webホスティングサービス「Vercel」の基本的な使い方を紹介します。CLIでの静的HTMLの公開から、Next.jsとGitHubを連携した自動デプロイまでを実践します。'
 coverImage: '/assets/posts/vercel/logo.png'
-date: '2026-12-14T23:46:19.000Z'
-updatedAt: '2026-12-14T23:46:19.000Z'
+date: '2026-12-14T23:48:39.000Z'
+updatedAt: '2026-12-14T23:48:39.000Z'
 tag: ["フロントエンド", "CI/CD"]
 author:
   name: Tatsuroh Wakasugi
@@ -38,7 +38,7 @@ Next.jsの開発を主導するVercel社が提供しており、Next.jsをはじ
 
 - **Node.js（22または24のLTS版を推奨）** ：ターミナルで node -v と入力し、バージョンを確認してください。
 - **Git**：`git --version` で確認できます。
-- **GitHubアカウント**：github.com で作成します。
+- **GitHubアカウント**：アカウントを作成し、ローカル環境からGitHubへpushできる状態にしておいてください。
 - **Vercelアカウント**：vercel.com で作成します。GitHubアカウントでサインアップすると、後の連携がスムーズです。
 
 # ハンズオン1：HTMLファイルをCLIからデプロイする
@@ -218,7 +218,7 @@ git checkout main
 まず、ローカルで試すために `.env.local` を作成します。このファイルは `create-next-app` が作る `.gitignore` によってGitの管理対象から外れます。
 
 ```bash
-SITE_NAME=My Vercel Site
+SITE_NAME="My Vercel Site"
 ```
 
 次に、`app/page.tsx` で読み込みます。
@@ -295,7 +295,7 @@ git push
 - ブランチごとのプレビュー環境を確認する
 - 環境変数を設定する
 
-ここまで理解できると、個人開発のポートフォリオや技術ブログの公開にも応用できます。次は、Next.jsでブログ記事を表示する仕組みを作ると、学習を広げやすくなります。
+Vercelを利用することで、サーバーの構築や管理を行うことなく、Webアプリケーションを手軽に公開できます。個人開発のアプリケーションやポートフォリオ、技術ブログなどを公開する際にも活用できるため、まずは簡単なWebページのデプロイから試してみてください。
 
 ---
 
