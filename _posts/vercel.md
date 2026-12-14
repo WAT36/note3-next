@@ -2,8 +2,8 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: 'Webホスティングサービス「Vercel」の基本的な使い方を紹介します。CLIでの静的HTMLの公開から、Next.jsとGitHubを連携した自動デプロイまでを実践します。'
 coverImage: '/assets/posts/vercel/logo.png'
-date: '2026-12-12T12:31:43.000Z'
-updatedAt: '2026-12-12T12:31:43.000Z'
+date: '2026-12-14T23:46:19.000Z'
+updatedAt: '2026-12-14T23:46:19.000Z'
 tag: ["フロントエンド", "CI/CD"]
 author:
   name: Tatsuroh Wakasugi
@@ -111,6 +111,8 @@ npx vercel --prod
 先ほど作成したHTML用のプロジェクトとは別に、Next.jsのプロジェクトを作成します。ハンズオン1から続けて操作している場合は、親ディレクトリへ移動してください。
 
 ## 1. Next.jsのプロジェクトを作成する
+
+セットアップ時の選択肢については、TypeScriptとApp Routerを使用する構成にします。本記事ではsrc/ディレクトリを使用しない構成を前提とします。
 
 ```bash
 npx create-next-app@latest my-vercel-app
@@ -233,6 +235,14 @@ export default function Home() {
 }
 ```
 
+変更が完了したら、開発用サーバーを起動します。
+
+```bash
+npm run dev
+```
+
+ブラウザで `http://localhost:3000` を開き、見出しに「My Vercel Site」と表示されることを確認します。確認が終わったら Ctrl + C で停止します。
+
 そしたらそれをプッシュしましょう。
 
 ```bash
@@ -248,6 +258,20 @@ Vercelのプロジェクトの「Settings」から「Environment Variables」を
 |Key|SITE_NAME|
 |Value|My Vercel Site|
 |Environment|Production|
+
+環境変数はProduction、Preview、Developmentといった環境ごとに設定できます。今回は本番環境で確認するため、Productionを選択します。
+
+登録が完了したら、先ほど変更したコードをGitHubへpushします。
+
+```bash
+git add app/page.tsx
+git commit -m "Use environment variable"
+git push
+```
+
+自動デプロイの完了後、本番用URLを開き、見出しに「My Vercel Site」と表示されることを確認します。
+
+なお、Vercelで環境変数を登録・変更した場合、既存のデプロイには反映されないため、再デプロイが必要になります。
 
 注意点があります。`NEXT_PUBLIC_` で始まる環境変数は、ブラウザ側のJavaScriptから参照できるようになります。そのため、パスワードや秘密のAPIキーには付けないでください。また、`NEXT_PUBLIC_` を付けていない場合でも、HTMLやAPIレスポンスなどに値を出力すると外部に公開されるため注意が必要です。
 
