@@ -2,8 +2,8 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: 'Webホスティングサービス「Vercel」の基本的な使い方を紹介します。CLIでの静的HTMLの公開から、Next.jsとGitHubを連携した自動デプロイまでを実践します。'
 coverImage: '/assets/posts/vercel/logo.png'
-date: '2026-12-14T23:48:39.000Z'
-updatedAt: '2026-12-14T23:48:39.000Z'
+date: '2026-12-17T00:55:45.000Z'
+updatedAt: '2026-12-17T00:55:45.000Z'
 tag: ["フロントエンド", "CI/CD"]
 author:
   name: Tatsuroh Wakasugi
@@ -124,8 +124,6 @@ npm run dev
 
 ![](/assets/posts/vercel/nexttop.png)
 
-セットアップ時の選択肢については、TypeScriptとApp Routerを使用する構成にします。本記事ではsrc/ディレクトリを使用しない構成を前提とします。
-
 ## 2. ページを編集する
 
 `app/page.tsx` の中身を、次のコードに置き換えます。
@@ -242,14 +240,6 @@ npm run dev
 ```
 
 ブラウザで `http://localhost:3000` を開き、見出しに「My Vercel Site」と表示されることを確認します。確認が終わったら Ctrl + C で停止します。
-
-そしたらそれをプッシュしましょう。
-
-```bash
-git add app/page.tsx
-git commit -m "Use environment variable"
-git push
-```
 
 Vercelのプロジェクトの「Settings」から「Environment Variables」を開き、以下の内容を登録します。
 
