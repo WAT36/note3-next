@@ -2,8 +2,8 @@
 title: 'VercelでWebページをデプロイする'
 excerpt: 'Webホスティングサービス「Vercel」の基本的な使い方を紹介します。CLIでの静的HTMLの公開から、Next.jsとGitHubを連携した自動デプロイまでを実践します。'
 coverImage: '/assets/posts/vercel/logo.png'
-date: '2026-12-17T00:55:45.000Z'
-updatedAt: '2026-12-17T00:55:45.000Z'
+date: '2026-12-20T01:10:16.000Z'
+updatedAt: '2026-12-20T01:10:16.000Z'
 tag: ["フロントエンド", "CI/CD"]
 author:
   name: Tatsuroh Wakasugi
@@ -90,13 +90,14 @@ npx vercel
 | In which directory is your code located? | `./` |
 | Want to modify these settings? | `n` |
 
-完了すると、`https://vercel-handson-1-xxxx.vercel.app` のようなPreview用のURLが表示されます。このURLをブラウザで開くと、作成したページが表示されます。なお、Deployment Protectionの設定によっては、Vercelへのログインが必要になる場合があります。
+完了すると、 `https://vercel-handson-1-xxxx.vercel.app` のようなデプロイ先のURLが表示されます。このURLをブラウザで開くと、作成したページが表示されます。
+通常、npx vercelはPreview環境へのデプロイを行いますが、新規プロジェクトの初回デプロイは例外としてProduction環境へのデプロイになります。
 
 ![](/assets/posts/vercel/index.png)
 
 ## 3. 本番環境に反映する
 
-Previewは確認用の環境です。本番のURLで公開するには、次のコマンドを実行します。
+2回目以降のデプロイでは、通常のnpx vercelコマンドでPreview環境に、本番環境へ反映する場合は--prodオプションを指定してデプロイします。
 
 ```bash
 npx vercel --prod
