@@ -1,6 +1,7 @@
 {
   "name": "cognito-at-edge",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.6.0",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -9,6 +10,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "cognito-at-edge": "^1.4.0"
+    "cognito-at-edge": "^1.5.5"
   }
 }

@@ -30,3 +30,10 @@ type Story = StoryObj<typeof meta>;
 export const Main: Story = {
   args: {},
 };
+
+// 言語数が多い場合はプルダウン表示になる
+export const ManyLanguages: Story = {
+  args: {
+    languages: ["java", "python", "javascript", "go", "rust", "kotlin"],
+  },
+};

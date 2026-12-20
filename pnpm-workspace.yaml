@@ -1,2 +1,5 @@
+packages:
+  - infra
+
 allowBuilds:
   esbuild: false

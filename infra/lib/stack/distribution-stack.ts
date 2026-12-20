@@ -34,11 +34,36 @@ export class DistributionStack extends cdk.Stack {
       this,
       `${props.env}Note3CognitoLambdaAtEdge`,
       {
-        runtime: lambda.Runtime.NODEJS_16_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         handler: "index.handler",
         role: edgeLambdaRole.iamRole,
+        // viewer-requestのLambda@Edgeはzip 1MB制限があるため実行に不要なファイルを除外
         code: lambda.Code.fromAsset(
-          path.join(__dirname, "../service/lambda-edge/cognito-at-edge")
+          path.join(__dirname, "../service/lambda-edge/cognito-at-edge"),
+          {
+            exclude: [
+              "ids.json",
+              "ids.json.bkup",
+              "ids.prd.json",
+              "pnpm-lock.yaml",
+              "pnpm-workspace.yaml",
+              "node_modules/.pnpm",
+              "node_modules/.modules.yaml",
+              "node_modules/.pnpm-workspace-state-v1.json",
+              "**/*.map",
+              "**/*.md",
+              "**/*.ts",
+              "**/*.d.cts",
+              "**/*.d.mts",
+              "node_modules/axios/dist/browser",
+              "node_modules/axios/dist/esm",
+              "node_modules/axios/dist/axios*.js",
+              "node_modules/axios/lib",
+              "node_modules/*/test",
+              "node_modules/*/docs",
+              "node_modules/pino/benchmarks",
+            ],
+          }
         ),
       }
     );
